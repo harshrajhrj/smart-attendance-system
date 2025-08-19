@@ -42,9 +42,9 @@ def plot_image(img_tensor: torch.Tensor):
 # img_tensor = ds[567]["image"]
 # plot_image(img_tensor)
 
-# Define a preprocessing transform: resize to 224x224 and normalize to [0, 1]
+# Define a preprocessing transform: resize to 128x128 and normalize to [0, 1]
 preprocess = transforms.Compose([
-    transforms.Resize((224, 224)),
+    transforms.Resize((128, 128)), # modified
     transforms.ToTensor(),  # Converts to float and scales to [0, 1]
     transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])  # Normalize to ImageNet standards
 ])
