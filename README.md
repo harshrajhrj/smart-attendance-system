@@ -15,3 +15,6 @@ Steps
 Links
 1. [Tutorial](https://www.youtube.com/watch?v=iBomaK2ARyI)
 2. [Files](https://www.computervision.zone/lessons/code-and-files-26/)
+------
+Dataset<br>
+[Uzbek faces dataset for face recognition](https://huggingface.co/datasets/IlhomRustamov/Uzbek-faces-dataset-for-face-recognition)
