@@ -19,16 +19,29 @@ from model import FaceRecognizer
 import matplotlib.pyplot as plt
 
 # Load hugging face libraries
-from datasets import load_dataset
+from datasets import load_dataset, load_from_disk
+import os
 
+
+
+
+# =================================LOAD DATASET=================================
+# Load dataset from cache if available
+# cache_dir = os.path.expanduser("~/.cache/huggingface/datasets/IlhomRustamov___uzbek-faces-dataset-for-face-recognition")
+# if os.path.exists(cache_dir):
+#     ds = load_from_disk(cache_dir)["train"]
+#     print("Dataset loaded from cache.")
+# else:
 # Login using e.g. `huggingface-cli login` to access this dataset
 ds = load_dataset("IlhomRustamov/Uzbek-faces-dataset-for-face-recognition", split='train') # Dataset loaded into ~/.cache/huggingface/datasets
 
 # Set torch device
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
+# Convert dataset to PyTorch tensors
 ds = ds.with_format('torch', device=device)
 
+# Plot sample image
 def plot_image(img_tensor: torch.Tensor):
     """
     Function to plot a single image tensor.
@@ -42,7 +55,11 @@ def plot_image(img_tensor: torch.Tensor):
 # img_tensor = ds[567]["image"]
 # plot_image(img_tensor)
 
-# Define a preprocessing transform: resize to 128x128 and normalize to [0, 1]
+
+
+
+# =================================PREPROCESSING=================================
+# Define a preprocessing transform: resize to 64x64 and normalize to [0, 1]
 preprocess = transforms.Compose([
     transforms.Resize((128, 128)), # modified
     transforms.ToTensor(),  # Converts to float and scales to [0, 1]
@@ -68,7 +85,10 @@ for i in range(len(ds)):
 preprocessed_images = torch.stack(preprocessed_images)
 
 images = preprocessed_images
-labels = torch.tensor(ds[:]["label"], device=device)
+# Warnings: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or 
+# sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor)
+labels = ds[:]["label"].clone().to(device)
+print(labels.shape)
 
 # Split images and labels into train/test using sklearn's train_test_split for correct proportions
 
