@@ -48,3 +48,11 @@ class FaceRecognizer(nn.Module):
         x = self.fc2(x)
         return x
         # return self.softmax(x)
+
+
+
+
+
+# Links
+# 1. [Tutorial](https://www.youtube.com/watch?v=iBomaK2ARyI)
+# 2. [Files](https://www.computervision.zone/lessons/code-and-files-26/)
